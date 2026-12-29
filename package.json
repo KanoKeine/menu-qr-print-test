@@ -1,0 +1,19 @@
+{
+  "name": "menu-qr-print-test",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Self-contained QR print test sheets for menu links",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node build.cjs && node test/core.cjs && node test/ui.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "jsqr": "1.4.0",
+    "qrcode-generator": "2.0.4"
+  }
+}

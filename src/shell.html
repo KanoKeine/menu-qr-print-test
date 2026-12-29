@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Menu Scan Proof · Print a QR test sheet at three sizes</title>
+<meta name="description" content="Make a free QR code print test sheet for your restaurant menu. Compare sizes and error correction, print a vector PDF on A4 or Letter and record phone scans locally.">
+<meta property="og:title" content="Menu Scan Proof · QR code print test sheet">
+<meta property="og:description" content="Check three physical sizes and two error correction levels on one printable sheet. English and 简体中文.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="__PAGE__menu-proof.jpg">
+<link rel="canonical" href="__PAGE__">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2300665c' d='M0 0h10v10H0zM14 0h10v10H14zM0 14h10v10H0z'/%3E%3Cpath fill='%23dd6336' d='M14 14h5v5h-5zM19 19h5v5h-5z'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M2 2h9v9H2zM17 2h9v9h-9zM2 17h9v9H2z"/><path fill="#c04e23" d="M16 16h6v6h-6zM22 22h6v6h-6z"/></svg><span>Menu Scan Proof</span></div>
+<div class="nav"><span class="privacy" data-i="local">Runs locally</span><button type="button" id="lang" class="mini">简体中文</button></div>
+</div></header>
+<main>
+<section class="intro">
+<div><p class="kicker" data-i="subtitle">KANOKEINE &nbsp; / &nbsp; PRINT LAB &nbsp; 01</p>
+<h1 data-i="title">Will it scan at the table?</h1>
+<p data-i="lead">Print one menu link at three sizes. Compare two levels of error correction, then test from a real seat.</p></div>
+<div class="measure" aria-hidden="true"><div></div><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50 mm</span></div>
+</section>
+<div class="columns">
+<aside>
+<section class="panel controls">
+<h2><span class="num">1</span><span data-i="setup">Prepare a proof</span></h2>
+<div class="between"><label for="link" data-i="url">Public menu URL</label><button type="button" class="textlink" id="demo" data-i="demo">Use sample</button></div>
+<textarea id="link" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" rows="2" maxlength="1300" aria-describedby="urlHelp" placeholder="https://"></textarea>
+<small id="urlHelp" data-i="urlHelp">Use a stable HTTPS link. Only use public addresses. We never open your link.</small>
+<div class="two">
+<div><label for="paper" data-i="paper">Paper</label><select id="paper"><option value="A4">A4</option><option value="Letter">US Letter</option></select></div>
+<div><label for="dpi" data-i="printer">Printer DPI</label><input inputmode="numeric" type="number" id="dpi" step="1" min="100" max="2400" value="300" list="dots"><datalist id="dots"><option value="203"></option><option value="300"></option><option value="600"></option><option value="1200"></option></datalist></div>
+</div>
+<fieldset>
+<legend data-i="widths">Outer widths in mm</legend>
+<div class="three">
+<label><span data-i="small">Small</span><input type="number" id="w1" value="24" min="12" max="50" step=".1" inputmode="decimal"></label>
+<label><span data-i="middle">Medium</span><input type="number" id="w2" value="34" min="12" max="50" step=".1" inputmode="decimal"></label>
+<label><span data-i="big">Large</span><input type="number" id="w3" value="46" min="12" max="50" step=".1" inputmode="decimal"></label>
+</div>
+</fieldset>
+<small data-i="widthHelp">Includes four clear modules on each edge. Use 12–50 mm in ascending order.</small>
+<button type="button" id="make" class="mainbtn" data-i="make">Update proof</button>
+<div role="status" id="message" class="notice"></div>
+<details id="details"><summary data-i="encoded">Check the encoded address</summary><p id="payload"></p><small id="idn"></small></details>
+</section>
+<section class="panel strip">
+<h3 data-i="howTitle">Before the print run</h3>
+<ol><li data-i="how1">Use actual size or 100%. Turn off fit to page.</li><li data-i="how2">Measure the 50 mm ruler. Cover all but one code.</li><li data-i="how3">Try a second phone, the final paper and real table lighting.</li></ol>
+</section>
+</aside>
+<div class="right">
+<section class="panel compare" aria-labelledby="proofHeading">
+<div class="between top"><h2 id="proofHeading"><span class="num">2</span><span data-i="compare">Compare the six codes</span></h2><button type="button" id="pdf" class="pdf" data-i="pdf">Download PDF</button></div>
+<div id="stamp"><strong id="domain"></strong><span id="paperInfo"></span></div>
+<div class="matrix" id="matrix"></div>
+<div class="readout">
+<div><span id="current"></span><p id="scaleLine"></p></div>
+<button type="button" id="svg" data-i="svg">Save one SVG</button>
+</div>
+<small data-i="screenHint">This is a scaled preview. Use the PDF for physical tests. Do not crop the white border.</small>
+</section>
+<section class="panel log" aria-labelledby="trialsHeading">
+<div class="between top"><h2 id="trialsHeading"><span class="num">3</span><span data-i="log">Log your phone tests</span></h2><span id="tested">0 / 18</span></div>
+<div class="scale">
+<label for="ruler" data-i="measured">Printed ruler in mm</label>
+<input type="number" min="30" max="75" step=".01" id="ruler" placeholder="50" inputmode="decimal">
+<small id="ratio"></small>
+</div>
+<p data-i="trials">Tap once to mark a pass, again for a failure and once more to clear. Only pass a code that opens the right menu.</p>
+<div class="track"><table id="tests"><thead><tr><th data-i="code">Code</th><th data-i="near">Near</th><th data-i="seat">Seated</th><th data-i="light">Tilted</th></tr></thead><tbody id="marks"></tbody></table></div>
+<p id="verdict" aria-live="polite"></p>
+<div class="buttons"><button type="button" id="csv" data-i="csv">CSV log</button><button type="button" id="report" data-i="report">Marked PDF</button><button type="button" id="reset" class="textlink" data-i="reset">Clear tests</button></div>
+<small data-i="recordNote">Local session only. The CSV omits your URL. The PDF and SVG contain it in the QR code.</small>
+</section>
+</div>
+</div>
+<section class="notes">
+<div><h3 data-i="whyTitle">Which version should I use?</h3><p data-i="why">M and Q are error correction levels. Q adds redundancy and can create smaller modules at the same outer size. Always check the actual print. Four printer dots per module is a useful guideline, not a scan guarantee.</p>
+<a href="https://www.qrcode.com/en/howto/cell.html" rel="noopener noreferrer" target="_blank" data-i="ref">DENSO WAVE print guidance</a></div>
+<div><h3 data-i="batchTitle">Putting numbers on a whole room?</h3>
+<p data-i="batch">The free test is for one URL. Table Tent Studio is our separate paid batch layout tool for up to 200 tables, duplicate checks and individual reprints. It uses a 46 mm code at level M and accepts up to 106 URL bytes.</p>
+<p id="fit"></p>
+<div class="buttons"><a href="__FREE__" rel="noopener noreferrer" target="_blank" data-i="freeLink">Make two tents free</a><a href="__SHOP__" target="_blank" rel="noopener noreferrer" data-i="paidLink">View paid tool</a></div></div>
+</section>
+</main>
+<footer><div><span>Kanokeine Tools · 1.0</span><a href="__REPO__" target="_blank" rel="noopener noreferrer" data-i="source">Source &amp; help</a><a href="__OFFLINE__" target="_blank" rel="noopener noreferrer" data-i="offline">Offline HTML</a><button id="licenses" type="button" class="textlink" data-i="rights">Licenses</button></div>
+<pre id="terms" hidden></pre>
+</footer>
+<noscript>JavaScript is required for local QR generation. 请启用 JavaScript 在本地生成二维码。</noscript>
+<script>/*APP*/</script>
+</body>
+</html>
